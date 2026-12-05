@@ -10,11 +10,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FBF3E4;--cream2:#F3E5C6;--brown:#8B5A2B;--ball:#D7E94B;--red:#D9483B;--ink:#2B1D14;--mute:#6b5238}
+:root{--cream:#FBF3E4;--cream2:#F3E5C6;--brown:#8B5A2B;--ball:#D7E94B;--red:#B8352A;--ink:#2B1D14;--mute:#6b5238}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 a{color:inherit}
+.skip{position:absolute;left:12px;top:-100px;z-index:200;background:var(--ink);color:var(--ball);padding:10px 16px;font-weight:700;border-radius:8px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#banner :focus-visible{outline-color:var(--cream)}
+footer :focus-visible,.skip:focus-visible{outline-color:var(--ball)}
+.skip:focus-visible{outline-color:var(--cream)}
+main:focus{outline:none}
 svg{display:block}
 .i{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -33,7 +40,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wra
 .btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;background:var(--ball);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:9px 18px;font:700 15px "Work Sans",sans-serif;cursor:pointer;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .1s,box-shadow .1s}
 .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .btn.ghost{background:var(--cream)}
-#demoMsg{color:var(--red);font-weight:600;font-size:14px;width:100%;margin:0;display:none}
+#demoMsg{color:var(--red);font-weight:600;font-size:14px;width:100%;margin:0}
+.pause{margin-top:6px;font-size:13px;padding:4px 12px;box-shadow:3px 3px 0 var(--ink)}
 .paws{background-color:var(--cream2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='%238B5A2B' fill-opacity='.13' transform='rotate(-20 45 45)'%3E%3Cellipse cx='45' cy='52' rx='9' ry='7.5'/%3E%3Ccircle cx='34' cy='41' r='4'/%3E%3Ccircle cx='41' cy='34' r='4'/%3E%3Ccircle cx='49' cy='34' r='4'/%3E%3Ccircle cx='56' cy='41' r='4'/%3E%3C/g%3E%3C/svg%3E")}
 .hero{padding:56px 0 24px}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
@@ -73,6 +81,7 @@ h2 .i{width:.8em;height:.8em;color:var(--brown);display:inline-block;vertical-al
 .dot{width:14px;height:14px;border-radius:50%;background:#2e9b3f;border:2px solid var(--ink);animation:pulse 2s infinite;display:inline-block;margin-right:10px}
 @keyframes pulse{70%{box-shadow:0 0 0 10px #2e9b3f00}0%{box-shadow:0 0 0 0 #2e9b3faa}100%{box-shadow:0 0 0 0 #2e9b3f00}}
 .status .big{font-weight:700;font-size:19px}
+.status.paused .dot{animation:none}
 .status small{display:block;color:var(--mute);font-weight:500}
 .cve{position:relative}
 .cve:nth-child(odd){transform:rotate(-.8deg)}.cve:nth-child(even){transform:rotate(.8deg)}
@@ -106,11 +115,12 @@ footer a{color:var(--ball)}
 .ball{position:fixed;top:-40px;z-index:100;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.guard{max-width:300px}.feat-list{grid-template-columns:1fr 1fr}.feat-list .card:nth-child(n){grid-column:auto}.feat-list .card:nth-child(1){grid-column:span 2}}
-@media(max-width:640px){.links{display:none}nav .wrap{justify-content:space-between}.feat-list{grid-template-columns:1fr}.feat-list .card:nth-child(n){grid-column:auto;transform:none}.tier.feat{transform:none}#banner .keydog{display:none}.status{border-radius:30px;padding:20px}.sticker{width:140px;height:140px}}
-@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+@media(max-width:640px){nav{position:static}.links{flex-wrap:wrap;gap:6px 18px;margin-left:0;width:100%;order:3}nav .wrap{justify-content:space-between}.feat-list{grid-template-columns:1fr}.feat-list .card:nth-child(n){grid-column:auto;transform:none}.tier.feat{transform:none}#banner .keydog{display:none}.status{border-radius:30px;padding:20px}.sticker{width:140px;height:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none}.btn{transition:none}.ball{animation:none;top:8px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5" ry="4" fill="currentColor" stroke="none"/><circle cx="5.5" cy="11" r="2" fill="currentColor" stroke="none"/><circle cx="9.5" cy="6.5" r="2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="6.5" r="2" fill="currentColor" stroke="none"/><circle cx="18.5" cy="11" r="2" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-bone" viewBox="0 0 24 24"><path d="M7 8a3 3 0 1 1 3-2l4 4a3 3 0 1 1 2 3 3 3 0 1 1-3 2l-4-4A3 3 0 0 1 7 8z" transform="rotate(0)"/></symbol>
@@ -125,62 +135,64 @@ footer a{color:var(--ball)}
 <symbol id="i-squirrel" viewBox="0 0 24 24"><path d="M9 21c-3-1-4-4-3-7s3-4 5-3c2-5 8-7 9-2 1 4-2 5-4 4"/><circle cx="12" cy="13" r="1" fill="currentColor"/><path d="M9 21h6"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 20V11a6 6 0 0 1 12 0v9z"/><path d="M16 11h4M8 14h4M10 20v1M20 7v4"/></symbol>
 </defs></svg>
-<div id="banner" role="alert"><div class="wrap">
+<div id="banner" role="region" aria-label="Security notice"><div class="wrap">
 <div class="bn"><svg class="keydog" viewBox="0 0 200 130" role="img" aria-label="A dog chewing a key"><ellipse cx="100" cy="122" rx="70" ry="7" fill="#2B1D14" opacity=".2"/><path d="M40 40c-18 4-16 38-2 42 12 0 18-14 16-30z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="3.500"/><path d="M130 40c18 4 16 38 2 42-12 0-18-14-16-30z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="3.500"/><ellipse cx="85" cy="68" rx="45" ry="46" fill="#E2B27A" stroke="#2B1D14" stroke-width="3.500"/><circle cx="68" cy="60" r="5" fill="#2B1D14"/><circle cx="102" cy="60" r="5" fill="#2B1D14"/><ellipse cx="85" cy="76" rx="9" ry="6" fill="#2B1D14"/><path d="M20 94h90" stroke="#D7E94B" stroke-width="10" stroke-linecap="round"/><path d="M20 94h90" stroke="#2B1D14" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" fill="none" opacity="0"/><circle cx="18" cy="94" r="12" fill="none" stroke="#2B1D14" stroke-width="3.500"/><path d="M100 94v12M112 94v9" stroke="#2B1D14" stroke-width="5" stroke-linecap="round"/><path d="M60 88c10 14 40 14 50 0" fill="#D9483B" stroke="#2B1D14" stroke-width="3" opacity="0"/></svg><span><b>Security notice:</b> On Dec 3 an unauthorized actor (Biscuit) gained access to our private keys. The keys have been eaten. We are monitoring the situation closely (the backyard).</span></div>
-<button aria-label="Dismiss notice" onclick="document.getElementById('banner').remove()">&times;</button>
+<button type="button" aria-label="Dismiss notice" onclick="document.getElementById('banner').remove();var m=document.getElementById('main');m.focus()">&times;</button>
 </div></div>
 
-<nav><div class="wrap">
+<nav aria-label="Primary"><div class="wrap">
 <a class="logo" href="#top"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 9v14c0 11 8 19 18 22 10-3 18-11 18-22V9z" fill="#D7E94B" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M14 14c-5 0-5 11-2 13 3 1 5-2 5-6z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="2"/><path d="M34 14c5 0 5 11 2 13-3 1-5-2-5-6z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="2"/><ellipse cx="24" cy="23" rx="9" ry="9.500" fill="#E2B27A" stroke="#2B1D14" stroke-width="2"/><circle cx="20.500" cy="21" r="1.500" fill="#2B1D14"/><circle cx="27.500" cy="21" r="1.500" fill="#2B1D14"/><ellipse cx="24" cy="26" rx="2.800" ry="2" fill="#2B1D14"/><path d="M24 28v2" stroke="#2B1D14" stroke-width="1.500"/></svg><span>DogfoodSecurity</span></a>
 <div class="links"><a href="#product">Product</a><a href="#pricing">Pricing</a><a href="#trust">Trust</a><a href="#careers">Careers</a></div>
-<button class="btn" id="demoBtn">Request a Demo</button>
-<p id="demoMsg" role="status">Demo requested. Sales is asleep on the couch.</p>
+<button type="button" class="btn" id="demoBtn">Request a Demo</button>
+<p id="demoMsg" role="status" aria-live="polite"></p>
 </div></nav>
 
-<header class="hero paws" id="top"><div class="wrap">
+<main id="main" tabindex="-1">
+<div class="hero paws" id="top"><div class="wrap">
 <div>
 <div class="eyebrow">Series B &middot; Backed by treats</div>
 <h1>We eat our own <em>dog food.</em> Literally.</h1>
 <p class="sub">Zero Trust. Except for the mailman. We will never trust the mailman.</p>
-<div class="cta"><button class="btn" onclick="document.getElementById('demoBtn').click()"><svg class="i "><use href="#i-bone"/></svg> Request a Demo</button><a class="btn ghost" href="#product">See the platform</a></div>
+<div class="cta"><button type="button" class="btn" onclick="document.getElementById('demoBtn').click()"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bone"/></svg> Request a Demo</button><a class="btn ghost" href="#product">See the platform</a></div>
 </div>
 <svg class="guard" viewBox="0 0 300 300" role="img" aria-label="A dog in a security guard cap"><ellipse cx="150" cy="282" rx="100" ry="12" fill="#2B1D14" opacity=".15"/><path d="M85 280c0-45 25-70 65-70s65 25 65 70z" fill="#D9483B" stroke="#2B1D14" stroke-width="4"/><path d="M130 212l20 28 20-28" fill="#FBF3E4" stroke="#2B1D14" stroke-width="3"/><circle cx="150" cy="258" r="10" fill="#D7E94B" stroke="#2B1D14" stroke-width="3"/><path d="M62 100c-30 5-30 70-8 85 20 8 36-12 38-50z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="4"/><path d="M238 100c30 5 30 70 8 85-20 8-36-12-38-50z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="4"/><ellipse cx="150" cy="135" rx="72" ry="78" fill="#E2B27A" stroke="#2B1D14" stroke-width="4"/><ellipse cx="150" cy="170" rx="38" ry="30" fill="#FBF3E4" stroke="#2B1D14" stroke-width="3"/><circle cx="122" cy="128" r="9" fill="#2B1D14"/><circle cx="178" cy="128" r="9" fill="#2B1D14"/><circle cx="125" cy="125" r="3" fill="#fff"/><circle cx="181" cy="125" r="3" fill="#fff"/><path d="M108 108l28 6M192 108l-28 6" stroke="#2B1D14" stroke-width="5" stroke-linecap="round"/><ellipse cx="150" cy="156" rx="14" ry="10" fill="#2B1D14"/><path d="M150 166v10M134 178c8 8 24 8 32 0" fill="none" stroke="#2B1D14" stroke-width="3.500" stroke-linecap="round"/><path d="M142 182c2 14 14 14 16 0z" fill="#D9483B" stroke="#2B1D14" stroke-width="2.500"/><path d="M80 78c10-40 130-40 140 0z" fill="#2B1D14" stroke="#2B1D14" stroke-width="4" stroke-linejoin="round"/><path d="M70 82h160c0 8-30 12-80 12S70 90 70 82z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="4"/><path d="M150 52l6 11 12 2-9 8 2 12-11-6-11 6 2-12-9-8 12-2z" fill="#D7E94B" stroke="#FBF3E4" stroke-width="1.500"/></svg>
 </div>
 <div class="wrap"><div class="stickers" id="trust">
-<div class="sticker"><svg class="i "><use href="#i-shield"/></svg><b>SOC 2</b> Type Treat</div>
-<div class="sticker"><svg class="i "><use href="#i-bone"/></svg><b>ISO</b> 27001-Woof</div>
-<div class="sticker"><svg class="i "><use href="#i-paw"/></svg><b>HIPAA</b> (Hound Information Protection Act)</div>
-<div class="sticker"><svg class="i "><use href="#i-ball"/></svg><b>FedRAMP</b> (Fetch-Ready)</div>
+<div class="sticker"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><b>SOC 2</b> Type Treat</div>
+<div class="sticker"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bone"/></svg><b>ISO</b> 27001-Woof</div>
+<div class="sticker"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg><b>HIPAA</b> (Hound Information Protection Act)</div>
+<div class="sticker"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ball"/></svg><b>FedRAMP</b> (Fetch-Ready)</div>
 </div></div>
-</header>
+</div>
 <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true" style="background:#F3E5C6"><path d="M0 18 C60 2 100 34 160 18 S260 2 320 18 420 34 480 18 580 2 640 18 740 34 800 18 900 2 960 18 1060 34 1120 18 1170 8 1200 14 V34 H0z" fill="#FBF3E4" stroke="#2B1D14" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
 
 <section id="product"><div class="wrap">
-<h2><svg class="i "><use href="#i-paw"/></svg>One platform. Four legs.</h2>
+<h2><svg class="i" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>One platform. Four legs.</h2>
 <p class="lead">Defense in depth, delivered by a team that is physically at the door at all times.</p>
 <div class="feat-list">
-<div class="card"><div class="ico"><svg class="i "><use href="#i-lock"/></svg></div><h3>Kibble-grade encryption</h3><p>256 pieces. Crunchy at rest.</p></div>
-<div class="card"><div class="ico"><svg class="i "><use href="#i-shield"/></svg></div><h3>Perimeter defense</h3><p>Barks at every packet, including the legitimate ones.</p></div>
-<div class="card"><div class="ico"><svg class="i "><use href="#i-squirrel"/></svg></div><h3>Threat detection</h3><p>99.9% squirrel recall. Precision is not discussed.</p></div>
-<div class="card"><div class="ico"><svg class="i "><use href="#i-siren"/></svg></div><h3>Incident response</h3><p>Rolls over and shows belly.</p></div>
-<div class="card"><div class="ico"><svg class="i "><use href="#i-hole"/></svg></div><h3>Audit logging</h3><p>Every event is recorded in a log. The log is a hole in the yard. Retention: until found.</p></div>
-<div class="card"><div class="ico"><svg class="i "><use href="#i-key"/></svg></div><h3>Identity and access management</h3><p>Access is granted by scratching at the door. Revocation is handled by the door being closed.</p></div>
+<div class="card"><div class="ico"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></div><h3>Kibble-grade encryption</h3><p>256 pieces. Crunchy at rest.</p></div>
+<div class="card"><div class="ico"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></div><h3>Perimeter defense</h3><p>Barks at every packet, including the legitimate ones.</p></div>
+<div class="card"><div class="ico"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-squirrel"/></svg></div><h3>Threat detection</h3><p>99.9% squirrel recall. Precision is not discussed.</p></div>
+<div class="card"><div class="ico"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-siren"/></svg></div><h3>Incident response</h3><p>Rolls over and shows belly.</p></div>
+<div class="card"><div class="ico"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hole"/></svg></div><h3>Audit logging</h3><p>Every event is recorded in a log. The log is a hole in the yard. Retention: until found.</p></div>
+<div class="card"><div class="ico"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></div><h3>Identity and access management</h3><p>Access is granted by scratching at the door. Revocation is handled by the door being closed.</p></div>
 </div>
 </div></section>
 <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true" style="background:#FBF3E4"><path d="M0 18 C60 2 100 34 160 18 S260 2 320 18 420 34 480 18 580 2 640 18 740 34 800 18 900 2 960 18 1060 34 1120 18 1170 8 1200 14 V34 H0z" fill="#F3E5C6" stroke="#2B1D14" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
 
 <section class="paws"><div class="wrap">
-<h2><svg class="i "><use href="#i-bowl"/></svg>Live status</h2>
+<h2><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bowl"/></svg>Live status</h2>
 <p class="lead">Real-time visibility into the state of the household.</p>
-<div class="status">
-<div class="big"><span class="dot"></span>All systems sniffing.</div>
+<div class="status" id="status">
+<div class="big"><span class="dot" aria-hidden="true"></span>All systems sniffing.</div>
 <div class="big"><small>Last incident</small><span id="mins">0</span> min ago <small id="cause">Cause: doorbell</small></div>
+<button type="button" class="btn ghost pause" id="pauseBtn" aria-pressed="false">Pause updates</button>
 </div>
 </div></section>
 <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true" style="background:#F3E5C6"><path d="M0 18 C60 2 100 34 160 18 S260 2 320 18 420 34 480 18 580 2 640 18 740 34 800 18 900 2 960 18 1060 34 1120 18 1170 8 1200 14 V34 H0z" fill="#FBF3E4" stroke="#2B1D14" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
 
 <section><div class="wrap">
-<h2><svg class="i "><use href="#i-eye"/></svg>Threat intelligence</h2>
+<h2><svg class="i" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Threat intelligence</h2>
 <p class="lead">Fresh advisories from our research team (one dog, asleep).</p>
 <div class="grid">
 <div class="card cve"><span class="id">CVE-2026-WOOF</span><br><span class="score">CVSS 10.0</span><h3>Squirrel-based social engineering</h3><p>No patch available. There will never be a patch.</p></div>
@@ -191,32 +203,32 @@ footer a{color:var(--ball)}
 <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true" style="background:#FBF3E4"><path d="M0 18 C60 2 100 34 160 18 S260 2 320 18 420 34 480 18 580 2 640 18 740 34 800 18 900 2 960 18 1060 34 1120 18 1170 8 1200 14 V34 H0z" fill="#F3E5C6" stroke="#2B1D14" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
 
 <section id="pricing" class="paws"><div class="wrap">
-<h2><svg class="i "><use href="#i-bone"/></svg>Pricing</h2>
+<h2><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bone"/></svg>Pricing</h2>
 <p class="lead">Simple plans. No hidden fees. Some hidden bones.</p>
 <div class="grid tiers">
 <div class="card tier"><h3>Puppy</h3><div class="price">Free</div><p>Chews your cables.</p>
-<ul><li>Up to 1 chair leg</li><li>Community barking</li><li>Naps during business hours</li><li>No SLA, only vibes</li></ul><button class="btn ghost">Start free</button></div>
+<ul><li>Up to 1 chair leg</li><li>Community barking</li><li>Naps during business hours</li><li>No SLA, only vibes</li></ul><button type="button" class="btn ghost">Start free</button></div>
 <div class="card tier feat"><h3>Good Boy</h3><div class="price">$12 <small>/mo</small></div><p>Everything in Puppy, supervised.</p>
-<ul><li>Unlimited tail wags</li><li>Fetch-based failover</li><li>Priority treat routing</li><li>24/7 monitoring of the front window</li></ul><button class="btn ghost">Choose Good Boy</button></div>
+<ul><li>Unlimited tail wags</li><li>Fetch-based failover</li><li>Priority treat routing</li><li>24/7 monitoring of the front window</li></ul><button type="button" class="btn ghost">Choose Good Boy</button></div>
 <div class="card tier ent"><h3>Enterprise</h3><div class="price" style="font-size:26px">Contact sales.</div><p>Sales is asleep on the couch.</p>
 <svg class="couch" viewBox="0 0 240 150" role="img" aria-label="A dog asleep on a couch"><rect x="10" y="40" width="220" height="80" rx="18" fill="#D9483B" stroke="#2B1D14" stroke-width="4"/><rect x="0" y="70" width="34" height="70" rx="14" fill="#C23C30" stroke="#2B1D14" stroke-width="4"/><rect x="206" y="70" width="34" height="70" rx="14" fill="#C23C30" stroke="#2B1D14" stroke-width="4"/><rect x="30" y="100" width="180" height="32" rx="10" fill="#E8685B" stroke="#2B1D14" stroke-width="4"/><ellipse cx="120" cy="92" rx="62" ry="22" fill="#E2B27A" stroke="#2B1D14" stroke-width="4"/><path d="M168 82c24-6 36 6 26 20-8 6-22 0-26-4z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="3.500"/><ellipse cx="176" cy="84" rx="20" ry="17" fill="#E2B27A" stroke="#2B1D14" stroke-width="3.500"/><path d="M168 82c-4 12-12 14-18 8 2-10 8-14 18-8z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="3"/><path d="M178 80q4 4 8 0" fill="none" stroke="#2B1D14" stroke-width="3" stroke-linecap="round"/><ellipse cx="193" cy="86" rx="5" ry="4" fill="#2B1D14"/><path d="M118 62l12-10h-12l12-10M138 48l8-6h-8l8-6" fill="none" stroke="#2B1D14" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" transform="translate(-30 4) scale(.9)"/><path d="M60 92c-14 0-22 6-22 12" fill="none" stroke="#8B5A2B" stroke-width="9" stroke-linecap="round"/></svg>
-<ul><li>Dedicated dog (shared with the household)</li><li>Custom squirrel threat model</li><li>SSO (Sniff Sign-On)</li><li>Quarterly business walks</li></ul><button class="btn ghost" onclick="document.getElementById('demoBtn').click()">Contact sales</button></div>
+<ul><li>Dedicated dog (shared with the household)</li><li>Custom squirrel threat model</li><li>SSO (Sniff Sign-On)</li><li>Quarterly business walks</li></ul><button type="button" class="btn ghost" onclick="document.getElementById('demoBtn').click()">Contact sales</button></div>
 </div>
 </div></section>
 <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true" style="background:#F3E5C6"><path d="M0 18 C60 2 100 34 160 18 S260 2 320 18 420 34 480 18 580 2 640 18 740 34 800 18 900 2 960 18 1060 34 1120 18 1170 8 1200 14 V34 H0z" fill="#FBF3E4" stroke="#2B1D14" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
 
 <section id="bounty"><div class="wrap">
-<h2><svg class="i "><use href="#i-mail"/></svg>Bug bounty</h2>
+<h2><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Bug bounty</h2>
 <p class="lead">We pay researchers in treats. Rewards scale with severity and with how long the treat has been in the pocket.</p>
 <div class="two">
 <div class="card"><h3>Reward schedule</h3>
-<table><tr><th>Severity</th><th>Payout</th></tr>
+<table><tr><th scope="col">Severity</th><th scope="col">Payout</th></tr>
 <tr><td>Low</td><td>1 biscuit</td></tr>
 <tr><td>Medium</td><td>1 dental chew</td></tr>
 <tr><td>High</td><td>1 rotisserie chicken (shared)</td></tr>
 <tr><td>Critical</td><td>Belly rubs, unlimited</td></tr></table></div>
 <div class="card" id="hall-of-fame"><h3>Hall of Fame Good Boys</h3>
-<table><tr><th>Researcher</th><th>Treats</th></tr>
+<table><tr><th scope="col">Researcher</th><th scope="col">Treats</th></tr>
 <tr><td>Biscuit</td><td>412</td></tr>
 <tr><td>Sir Barksalot</td><td>388</td></tr>
 <tr><td>Admiral Noodle</td><td>301</td></tr>
@@ -228,7 +240,7 @@ footer a{color:var(--ball)}
 <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true" style="background:#FBF3E4"><path d="M0 18 C60 2 100 34 160 18 S260 2 320 18 420 34 480 18 580 2 640 18 740 34 800 18 900 2 960 18 1060 34 1120 18 1170 8 1200 14 V34 H0z" fill="#F3E5C6" stroke="#2B1D14" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
 
 <section id="careers" class="paws"><div class="wrap">
-<h2><svg class="i "><use href="#i-ball"/></svg>What customers say</h2>
+<h2><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ball"/></svg>What customers say</h2>
 <p class="lead">Quotes from anonymous, fictional roles.</p>
 <div class="grid">
 <div class="card quote"><p>&ldquo;Since deploying DogfoodSecurity, our mean time to bark is down 40%. Mean time to resolve is unchanged. It is a nap.&rdquo;</p><cite>VP of Infrastructure, a fictional mid-market firm</cite></div>
@@ -237,6 +249,7 @@ footer a{color:var(--ball)}
 </div>
 <p class="lead" style="margin-top:36px;font-weight:600;color:var(--ink)">We are hiring. Requirements: opposable thumbs optional. Benefits: all of the couch.</p>
 </div></section>
+</main>
 
 <footer><div class="wrap">
 <span>&copy; 2026 DogfoodSecurity. Not affiliated with any actual security company. Or dog.</span>
@@ -246,23 +259,27 @@ footer a{color:var(--ball)}
 <script>
 (function(){
 var btn=document.getElementById('demoBtn'),msg=document.getElementById('demoMsg');
-btn.addEventListener('click',function(){msg.style.display='block'});
+btn.addEventListener('click',function(){msg.textContent='';setTimeout(function(){msg.textContent='Demo requested. Sales is asleep on the couch.'},50)});
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var causes=['doorbell','vacuum','another dog on TV','a leaf','a suspicious cloud','the word "walk" (spelled out)'];
 var m=0,c=0,mEl=document.getElementById('mins'),cEl=document.getElementById('cause');
 function setCause(){cEl.textContent='Cause: '+causes[c%causes.length]}
 setCause();
-setInterval(function(){m++;mEl.textContent=m},60000);
-setInterval(function(){c++;setCause()},5000);
+var paused=rm,pb=document.getElementById('pauseBtn'),st=document.getElementById('status');
+function sync(){pb.textContent=paused?'Resume updates':'Pause updates';pb.setAttribute('aria-pressed',paused);st.classList.toggle('paused',paused)}
+pb.addEventListener('click',function(){paused=!paused;sync()});sync();
+setInterval(function(){if(!paused){m++;mEl.textContent=m}},60000);
+setInterval(function(){if(!paused){c++;setCause()}},5000);
 
 var seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],pos=0;
 function rain(){
- var svg='<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#D7E94B" stroke="#2B1D14" stroke-width="1.5"/><path d="M5 9c7 3 7 11 0 14M27 9c-7 3-7 11 0 14" stroke="#FBF3E4" stroke-width="2" fill="none"/></svg>';
- var n=0,t=setInterval(function(){
+ var svg='<svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#D7E94B" stroke="#2B1D14" stroke-width="1.5"/><path d="M5 9c7 3 7 11 0 14M27 9c-7 3-7 11 0 14" stroke="#FBF3E4" stroke-width="2" fill="none"/></svg>';
+ var n=0,max=rm?8:70,t=setInterval(function(){
   var d=document.createElement('div');d.className='ball';d.innerHTML=svg;
-  d.style.left=Math.random()*96+'vw';d.style.animationDuration=(2+Math.random()*2.5)+'s';
-  document.body.appendChild(d);setTimeout(function(){d.remove()},5000);
-  if(++n>70)clearInterval(t);
+  d.style.left=(rm?n*11+4:Math.random()*96)+'vw';d.style.animationDuration=(2+Math.random()*2.5)+'s';
+  document.body.appendChild(d);setTimeout(function(){d.remove()},rm?2500:5000);
+  if(++n>max)clearInterval(t);
  },60);
 }
 document.addEventListener('keydown',function(e){
