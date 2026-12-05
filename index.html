@@ -6,10 +6,9 @@
 <title>DogfoodSecurity | Zero Trust. Except for the mailman.</title>
 <meta name="description" content="Enterprise-grade security, powered by dogs. Satire.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3 6 9v14c0 11 8 19 18 22 10-3 18-11 18-22V9z' fill='%23D7E94B' stroke='%232B1D14' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M14 14c-5 0-5 11-2 13 3 1 5-2 5-6z' fill='%238B5A2B' stroke='%232B1D14' stroke-width='2'/%3E%3Cpath d='M34 14c5 0 5 11 2 13-3 1-5-2-5-6z' fill='%238B5A2B' stroke='%232B1D14' stroke-width='2'/%3E%3Cellipse cx='24' cy='23' rx='9' ry='9.500' fill='%23E2B27A' stroke='%232B1D14' stroke-width='2'/%3E%3Ccircle cx='20.500' cy='21' r='1.500' fill='%232B1D14'/%3E%3Ccircle cx='27.500' cy='21' r='1.500' fill='%232B1D14'/%3E%3Cellipse cx='24' cy='26' rx='2.800' ry='2' fill='%232B1D14'/%3E%3Cpath d='M24 28v2' stroke='%232B1D14' stroke-width='1.500'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/work-sans-latin.woff2) format("woff2")}
 :root{--cream:#FBF3E4;--cream2:#F3E5C6;--brown:#8B5A2B;--ball:#D7E94B;--red:#B8352A;--ink:#2B1D14;--mute:#6b5238}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -30,6 +29,9 @@ h1,h2,h3,.logo span,.price,.sticker b{font-family:"Bricolage Grotesque","Fraunce
 #banner .wrap{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding-top:10px;padding-bottom:10px}
 #banner .bn{display:flex;gap:12px;align-items:center}
 #banner .keydog{width:84px;flex:none}
+#banner .bnctl{display:flex;gap:10px;align-items:center;flex:none}
+#banner button.txtbtn{width:auto;height:auto;border-radius:6px;font:600 14px/1.2 "Work Sans",system-ui,sans-serif;padding:7px 12px}
+#banner button.txtbtn:hover{background:var(--ball)}
 #banner button{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:30px;height:30px;font-size:20px;line-height:1;cursor:pointer;flex:none}
 nav{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:3px solid var(--ink)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
@@ -136,8 +138,9 @@ footer a{color:var(--ball)}
 <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 20V11a6 6 0 0 1 12 0v9z"/><path d="M16 11h4M8 14h4M10 20v1M20 7v4"/></symbol>
 </defs></svg>
 <div id="banner" role="region" aria-label="Security notice"><div class="wrap">
-<div class="bn"><svg class="keydog" viewBox="0 0 200 130" role="img" aria-label="A dog chewing a key"><ellipse cx="100" cy="122" rx="70" ry="7" fill="#2B1D14" opacity=".2"/><path d="M40 40c-18 4-16 38-2 42 12 0 18-14 16-30z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="3.500"/><path d="M130 40c18 4 16 38 2 42-12 0-18-14-16-30z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="3.500"/><ellipse cx="85" cy="68" rx="45" ry="46" fill="#E2B27A" stroke="#2B1D14" stroke-width="3.500"/><circle cx="68" cy="60" r="5" fill="#2B1D14"/><circle cx="102" cy="60" r="5" fill="#2B1D14"/><ellipse cx="85" cy="76" rx="9" ry="6" fill="#2B1D14"/><path d="M20 94h90" stroke="#D7E94B" stroke-width="10" stroke-linecap="round"/><path d="M20 94h90" stroke="#2B1D14" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" fill="none" opacity="0"/><circle cx="18" cy="94" r="12" fill="none" stroke="#2B1D14" stroke-width="3.500"/><path d="M100 94v12M112 94v9" stroke="#2B1D14" stroke-width="5" stroke-linecap="round"/><path d="M60 88c10 14 40 14 50 0" fill="#D9483B" stroke="#2B1D14" stroke-width="3" opacity="0"/></svg><span><b>Security notice:</b> On Dec 3 an unauthorized actor (Biscuit) gained access to our private keys. The keys have been eaten. We are monitoring the situation closely (the backyard).</span></div>
-<button type="button" aria-label="Dismiss notice" onclick="document.getElementById('banner').remove();var m=document.getElementById('main');m.focus()">&times;</button>
+<div class="bn"><svg class="keydog" viewBox="0 0 200 130" role="img" aria-label="A dog chewing a key"><ellipse cx="100" cy="122" rx="70" ry="7" fill="#2B1D14" opacity=".2"/><path d="M40 40c-18 4-16 38-2 42 12 0 18-14 16-30z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="3.500"/><path d="M130 40c18 4 16 38 2 42-12 0-18-14-16-30z" fill="#8B5A2B" stroke="#2B1D14" stroke-width="3.500"/><ellipse cx="85" cy="68" rx="45" ry="46" fill="#E2B27A" stroke="#2B1D14" stroke-width="3.500"/><circle cx="68" cy="60" r="5" fill="#2B1D14"/><circle cx="102" cy="60" r="5" fill="#2B1D14"/><ellipse cx="85" cy="76" rx="9" ry="6" fill="#2B1D14"/><path d="M20 94h90" stroke="#D7E94B" stroke-width="10" stroke-linecap="round"/><path d="M20 94h90" stroke="#2B1D14" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" fill="none" opacity="0"/><circle cx="18" cy="94" r="12" fill="none" stroke="#2B1D14" stroke-width="3.500"/><path d="M100 94v12M112 94v9" stroke="#2B1D14" stroke-width="5" stroke-linecap="round"/><path d="M60 88c10 14 40 14 50 0" fill="#D9483B" stroke="#2B1D14" stroke-width="3" opacity="0"/></svg><span><b>Security notice:</b> <span id="bnText">On Dec 3 an unauthorized actor (Biscuit) gained access to our private keys. The keys have been eaten. We are monitoring the situation closely (the backyard).</span></span></div>
+<div class="bnctl"><button type="button" id="nextInc" class="txtbtn">Next incident</button>
+<button type="button" aria-label="Dismiss notice" onclick="document.getElementById('banner').remove();var m=document.getElementById('main');m.focus()">&times;</button></div>
 </div></div>
 
 <nav aria-label="Primary"><div class="wrap">
@@ -253,11 +256,17 @@ footer a{color:var(--ball)}
 
 <footer><div class="wrap">
 <span>&copy; 2026 DogfoodSecurity. Not affiliated with any actual security company. Or dog.</span>
+<span>No cookies. We ate them all.</span>
+<a href="privacy.html">Privacy</a>
 <a href="/.well-known/security.txt">/.well-known/security.txt</a>
 </div></footer>
 
 <script>
 (function(){
+var NOTICES=["On Dec 3 an unauthorized actor (Biscuit) gained access to our private keys. The keys have been eaten. We are monitoring the situation closely (the backyard).", "A sock was exfiltrated from the laundry basket overnight. The sock has not been recovered. It is believed to be under the bed. Affected customers: one (Dad).", "The mailman attempted another perimeter breach at 10:42 a.m. The perimeter was defended vigorously at volume. The mailman has left. He will be back tomorrow.", "Our second-factor authentication device (the TV remote) was buried in the yard. Recovery is underway. Until then, all channels are locked to whatever is on.", "An insider threat (the cat) has been placed on administrative leave pending review. The cat does not recognize the authority of this review.", "We detected a phishing attempt involving a squeaky toy. Three analysts clicked it repeatedly. The toy is now in a state we are describing as \\u201cresolved.\\u201d", "An outage was caused by the doorbell on TV. The doorbell was not real. All analysts responded anyway and the response was extremely thorough.", "Root access to the couch was gained at 3:15 p.m. by an unauthorized actor (Biscuit). The couch has been declared a lost cause. Blankets are being rotated."];
+var bt=document.getElementById('bnText'),ni=document.getElementById('nextInc'),ix=Math.floor(Math.random()*NOTICES.length);
+if(bt&&ni){bt.textContent=NOTICES[ix];bt.setAttribute('aria-live','polite');
+ni.addEventListener('click',function(){ix=(ix+1)%NOTICES.length;bt.textContent=NOTICES[ix]})}
 var btn=document.getElementById('demoBtn'),msg=document.getElementById('demoMsg');
 btn.addEventListener('click',function(){msg.textContent='';setTimeout(function(){msg.textContent='Demo requested. Sales is asleep on the couch.'},50)});
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
