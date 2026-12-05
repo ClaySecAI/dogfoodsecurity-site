@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DogfoodSecurity | Zero Trust. Except for the mailman.</title>
+<meta name="description" content="Enterprise-grade security, powered by dogs. Satire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--bg2:#0d1426;--card:#111a30;--line:#1f2a47;--text:#e6ebf5;--mute:#93a0bd;--acc:#34d399;--acc2:#10b981;--warn:#f59e0b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+#banner{background:#3a2a06;color:#fde9b8;border-bottom:1px solid #6b4a0c;font-size:14px}
+#banner .wrap{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+#banner button{background:none;border:0;color:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,11,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;font-size:18px}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{color:var(--mute);text-decoration:none;font-size:14px}
+.links a:hover{color:var(--text)}
+.btn{background:var(--acc);color:#04170f;border:0;border-radius:8px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--acc2)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+#demoMsg{color:var(--acc);font-size:13px;width:100%;margin:0;display:none}
+.hero{background:radial-gradient(900px 400px at 70% -10%,#12315a55,transparent),var(--bg);padding:84px 0 72px;text-align:left}
+.eyebrow{color:var(--acc);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:14px 0 18px;letter-spacing:-.02em;font-weight:800;max-width:14em}
+.sub{font-size:clamp(17px,2.2vw,21px);color:var(--mute);max-width:36em;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.badge{border:1px solid var(--line);background:var(--bg2);color:var(--mute);padding:8px 14px;border-radius:999px;font-size:13px}
+.badge b{color:var(--text);font-weight:600}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 36px;max-width:40em}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.ico{width:36px;height:36px;border-radius:9px;background:#34d3991f;color:var(--acc);display:grid;place-items:center;margin-bottom:14px;font-size:18px}
+.status{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 #34d399aa;animation:pulse 2s infinite;display:inline-block;margin-right:10px}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
+.status .big{font-weight:600;font-size:18px}
+.status small{display:block;color:var(--mute)}
+.cve .id{font:600 13px ui-monospace,Menlo,monospace;color:var(--warn)}
+.cve .score{display:inline-block;margin:8px 0;background:#7f1d1d;color:#fecaca;border-radius:6px;padding:2px 8px;font:600 12px ui-monospace,Menlo,monospace}
+.tiers{align-items:stretch}
+.tier ul{padding-left:18px;margin:14px 0 20px;color:var(--mute);font-size:15px}
+.tier .price{font-size:30px;font-weight:800;margin:6px 0}
+.tier .price small{font-size:14px;color:var(--mute);font-weight:500}
+.tier.feat{border-color:var(--acc)}
+.tier .btn{width:100%}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td:last-child,th:last-child{text-align:right}
+.quote p{color:var(--text);font-size:16px;margin-bottom:14px}
+.quote cite{color:var(--mute);font-size:13px;font-style:normal}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--acc)}
+.ball{position:fixed;top:-40px;z-index:100;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+@media(max-width:640px){.links{display:none}.hero{padding:56px 0 48px}nav .wrap{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="banner" role="alert"><div class="wrap">
+<span><b>Security notice:</b> On Dec 3 an unauthorized actor (Biscuit) gained access to our private keys. The keys have been eaten. We are monitoring the situation closely (the backyard).</span>
+<button aria-label="Dismiss notice" onclick="document.getElementById('banner').remove()">&times;</button>
+</div></div>
+
+<nav><div class="wrap">
+<a class="logo" href="#top">
+<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 6v9c0 7 5 12.5 12 15 7-2.500 12-8 12-15V6z" fill="#34d399"/><g fill="#04170f"><ellipse cx="16" cy="19.500" rx="4.500" ry="3.800"/><circle cx="9.800" cy="14.500" r="1.900"/><circle cx="13.200" cy="10.800" r="1.900"/><circle cx="18.800" cy="10.800" r="1.900"/><circle cx="22.200" cy="14.500" r="1.900"/></g></svg>
+DogfoodSecurity</a>
+<div class="links"><a href="#product">Product</a><a href="#pricing">Pricing</a><a href="#trust">Trust</a><a href="#careers">Careers</a></div>
+<button class="btn" id="demoBtn">Request a Demo</button>
+<p id="demoMsg" role="status">Demo requested. Sales is asleep on the couch.</p>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="eyebrow">Series B &middot; Backed by treats</div>
+<h1>We eat our own dog food. Literally.</h1>
+<p class="sub">Zero Trust. Except for the mailman. We will never trust the mailman.</p>
+<div class="cta"><button class="btn" onclick="document.getElementById('demoBtn').click()">Request a Demo</button><a class="btn ghost" href="#product" style="text-decoration:none">See the platform</a></div>
+<div class="badges" id="trust">
+<span class="badge"><b>SOC 2</b> Type Treat</span>
+<span class="badge"><b>ISO</b> 27001-Woof</span>
+<span class="badge"><b>HIPAA</b> (Hound Information Protection Act)</span>
+<span class="badge"><b>FedRAMP</b> (Fetch-Ready)</span>
+</div>
+</div></header>
+
+<section id="product"><div class="wrap">
+<h2>One platform. Four legs.</h2>
+<p class="lead">Defense in depth, delivered by a team that is physically at the door at all times.</p>
+<div class="grid">
+<div class="card"><div class="ico">&#128274;</div><h3>Kibble-grade encryption</h3><p>256 pieces. Crunchy at rest.</p></div>
+<div class="card"><div class="ico">&#128737;</div><h3>Perimeter defense</h3><p>Barks at every packet, including the legitimate ones.</p></div>
+<div class="card"><div class="ico">&#128065;</div><h3>Threat detection</h3><p>99.9% squirrel recall. Precision is not discussed.</p></div>
+<div class="card"><div class="ico">&#128680;</div><h3>Incident response</h3><p>Rolls over and shows belly.</p></div>
+<div class="card"><div class="ico">&#128221;</div><h3>Audit logging</h3><p>Every event is recorded in a log. The log is a hole in the yard. Retention: until found.</p></div>
+<div class="card"><div class="ico">&#128273;</div><h3>Identity and access management</h3><p>Access is granted by scratching at the door. Revocation is handled by the door being closed.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Live status</h2>
+<p class="lead">Real-time visibility into the state of the household.</p>
+<div class="status">
+<div class="big"><span class="dot"></span>All systems sniffing.</div>
+<div class="big"><small>Last incident</small><span id="mins">0</span> min ago <small id="cause">Cause: doorbell</small></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Threat intelligence</h2>
+<p class="lead">Fresh advisories from our research team (one dog, asleep).</p>
+<div class="grid">
+<div class="card cve"><span class="id">CVE-2026-WOOF</span><br><span class="score">CVSS 10.0</span><h3>Squirrel-based social engineering</h3><p>No patch available. There will never be a patch.</p></div>
+<div class="card cve"><span class="id">CVE-2026-BORK</span><br><span class="score">CVSS 9.8</span><h3>Unauthenticated belly rub escalation</h3><p>Any user within reach obtains full privileges. Mitigation: none. Mitigation is not desired.</p></div>
+<div class="card cve"><span class="id">CVE-2026-ZOOMIES</span><br><span class="score">CVSS 8.7</span><h3>Uncontrolled hallway traversal at 2 a.m.</h3><p>Remote code execution on the coffee table. Affects all rooms with a rug.</p></div>
+</div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Pricing</h2>
+<p class="lead">Simple plans. No hidden fees. Some hidden bones.</p>
+<div class="grid tiers">
+<div class="card tier"><h3>Puppy</h3><div class="price">Free</div><p>Chews your cables.</p>
+<ul><li>Up to 1 chair leg</li><li>Community barking</li><li>Naps during business hours</li><li>No SLA, only vibes</li></ul><button class="btn ghost" style="width:100%">Start free</button></div>
+<div class="card tier feat"><h3>Good Boy</h3><div class="price">$12 <small>/mo</small></div><p>Everything in Puppy, supervised.</p>
+<ul><li>Unlimited tail wags</li><li>Fetch-based failover</li><li>Priority treat routing</li><li>24/7 monitoring of the front window</li></ul><button class="btn">Choose Good Boy</button></div>
+<div class="card tier"><h3>Enterprise</h3><div class="price" style="font-size:22px">Contact sales.</div><p>Sales is asleep on the couch.</p>
+<ul><li>Dedicated dog (shared with the household)</li><li>Custom squirrel threat model</li><li>SSO (Sniff Sign-On)</li><li>Quarterly business walks</li></ul><button class="btn ghost" style="width:100%" onclick="document.getElementById('demoBtn').click()">Contact sales</button></div>
+</div>
+</div></section>
+
+<section id="bounty"><div class="wrap">
+<h2>Bug bounty</h2>
+<p class="lead">We pay researchers in treats. Rewards scale with severity and with how long the treat has been in the pocket.</p>
+<div class="two">
+<div class="card"><h3>Reward schedule</h3>
+<table><tr><th>Severity</th><th>Payout</th></tr>
+<tr><td>Low</td><td>1 biscuit</td></tr>
+<tr><td>Medium</td><td>1 dental chew</td></tr>
+<tr><td>High</td><td>1 rotisserie chicken (shared)</td></tr>
+<tr><td>Critical</td><td>Belly rubs, unlimited</td></tr></table></div>
+<div class="card" id="hall-of-fame"><h3>Hall of Fame Good Boys</h3>
+<table><tr><th>Researcher</th><th>Treats</th></tr>
+<tr><td>Biscuit</td><td>412</td></tr>
+<tr><td>Sir Barksalot</td><td>388</td></tr>
+<tr><td>Admiral Noodle</td><td>301</td></tr>
+<tr><td>Pickles</td><td>257</td></tr>
+<tr><td>Gerald</td><td>12 (cat, disqualified)</td></tr></table></div>
+</div>
+</div></section>
+
+<section id="careers"><div class="wrap">
+<h2>What customers say</h2>
+<p class="lead">Quotes from anonymous, fictional roles.</p>
+<div class="grid">
+<div class="card quote"><p>&ldquo;Since deploying DogfoodSecurity, our mean time to bark is down 40%. Mean time to resolve is unchanged. It is a nap.&rdquo;</p><cite>VP of Infrastructure, a fictional mid-market firm</cite></div>
+<div class="card quote"><p>&ldquo;We asked for a roadmap. They gave us a stick.&rdquo;</p><cite>Head of Procurement, a hypothetical logistics company</cite></div>
+<div class="card quote"><p>&ldquo;The mailman has not breached us once. We are not sure he has tried. We remain vigilant.&rdquo;</p><cite>CISO, an imaginary regional bank</cite></div>
+</div>
+<p class="lead" style="margin-top:36px">We are hiring. Requirements: opposable thumbs optional. Benefits: all of the couch.</p>
+</div></section>
+
+<footer><div class="wrap">
+<span>&copy; 2026 DogfoodSecurity. Not affiliated with any actual security company. Or dog.</span>
+<a href="/.well-known/security.txt">/.well-known/security.txt</a>
+</div></footer>
+
+<script>
+(function(){
+var btn=document.getElementById('demoBtn'),msg=document.getElementById('demoMsg');
+btn.addEventListener('click',function(){msg.style.display='block'});
+
+var causes=['doorbell','vacuum','another dog on TV','a leaf','a suspicious cloud','the word "walk" (spelled out)'];
+var m=0,c=0,mEl=document.getElementById('mins'),cEl=document.getElementById('cause');
+function setCause(){cEl.textContent='Cause: '+causes[c%causes.length]}
+setCause();
+setInterval(function(){m++;mEl.textContent=m},60000);
+setInterval(function(){c++;setCause()},5000);
+
+var seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],pos=0;
+function rain(){
+ var svg='<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#c8e52b"/><path d="M5 9c7 3 7 11 0 14M27 9c-7 3-7 11 0 14" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+ var n=0,t=setInterval(function(){
+  var d=document.createElement('div');d.className='ball';d.innerHTML=svg;
+  d.style.left=Math.random()*96+'vw';d.style.animationDuration=(2+Math.random()*2.5)+'s';
+  document.body.appendChild(d);setTimeout(function(){d.remove()},5000);
+  if(++n>70)clearInterval(t);
+ },60);
+}
+document.addEventListener('keydown',function(e){
+ var k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(k===seq[pos]){pos++;if(pos===seq.length){pos=0;rain()}}else{pos=(k===seq[0])?1:0}
+});
+})();
+</script>
+</body>
+</html>

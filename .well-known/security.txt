@@ -1,0 +1,11 @@
+# DogfoodSecurity vulnerability disclosure
+# Please report vulnerabilities responsibly. Do not report them to the mailman.
+Contact: mailto:security@dogfoodsecurity.com
+# Contact is a placeholder. Sales is asleep on the couch.
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, woof
+# Policy: no baths
+Policy: https://dogfoodsecurity.com/#bounty
+# Acknowledgments: treats will be issued within 3 to 5 walks
+Acknowledgments: https://dogfoodsecurity.com/#hall-of-fame
+Canonical: https://dogfoodsecurity.com/.well-known/security.txt
