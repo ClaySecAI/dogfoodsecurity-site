@@ -1,6 +1,6 @@
 # DogfoodSecurity vulnerability disclosure
 # Please report vulnerabilities responsibly. Do not report them to the mailman.
-Contact: mailto:security@dogfoodsecurity.com
+Contact: https://github.com/ClaySecAI/dogfoodsecurity-site/issues
 # Contact is a placeholder. Sales is asleep on the couch.
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en, woof
